@@ -1,0 +1,153 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique
+  password  String
+  celular   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  carrito     Carrito?
+  direcciones Direccion[]
+  pedidos     Pedido[]
+}
+
+model Direccion {
+  id           Int    @id @default(autoincrement())
+  userId       Int
+  departamento String
+  provincia    String
+  distrito     String
+  codigoPostal String
+  direccion    String
+
+  user Usuario @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Carrito {
+  id     Int @id @default(autoincrement())
+  userId Int @unique
+
+  user  Usuario          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items ItemCarrito[]
+}
+
+model ItemCarrito {
+  id         Int @id @default(autoincrement())
+  carritoId  Int
+  productoId Int
+  cantidad   Int
+
+  carrito  Carrito  @relation(fields: [carritoId], references: [id], onDelete: Cascade)
+  producto Producto @relation(fields: [productoId], references: [id])
+}
+
+model Producto {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  descripcion String
+  precio      Float
+  stock       Int
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  categoriaId Int
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+
+  imagenes     ProductoImagen[]
+  promociones  Promocion[]
+  itemsCarrito ItemCarrito[]
+  pedidoItems  PedidoItem[]
+}
+
+model ProductoImagen {
+  id         Int    @id @default(autoincrement())
+  productoId Int
+  url        String
+
+  producto Producto @relation(fields: [productoId], references: [id], onDelete: Cascade)
+}
+
+model Categoria {
+  id          Int    @id @default(autoincrement())
+  nombre      String
+  descripcion String
+
+  productos Producto[]
+}
+
+model Promocion {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String
+  startDate   DateTime
+  endDate     DateTime
+  productoId Int
+
+  producto Producto @relation(fields: [productoId], references: [id], onDelete: Cascade)
+}
+
+model Pedido {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int
+  total      Float
+  createdAt  DateTime @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  items    PedidoItem[]
+  pago     Pago?
+  estadoId Int
+  estado   EstadoPedido @relation(fields: [estadoId], references: [id])
+}
+
+model PedidoItem {
+  id         Int @id @default(autoincrement())
+  pedidoId  Int
+  productoId Int
+  cantidad  Int
+
+  pedido   Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  producto Producto @relation(fields: [productoId], references: [id])
+}
+
+model Pago {
+  id                    Int      @id @default(autoincrement())
+  pedidoId              Int      @unique
+  metodoPagoId          Int
+  estado                String
+  fechaPagoRegistrado   DateTime
+  fechaPagoConfirmado   DateTime?
+
+  pedido Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  metodo MetodoPago @relation(fields: [metodoPagoId], references: [id])
+}
+
+model MetodoPago {
+  id     Int    @id @default(autoincrement())
+  nombre String
+
+  pagos Pago[]
+}
+
+model EstadoPedido {
+  id     Int    @id @default(autoincrement())
+  nombre String
+
+  pedidos Pedido[]
+}

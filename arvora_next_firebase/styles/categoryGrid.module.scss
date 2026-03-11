@@ -1,0 +1,257 @@
+// ============================================
+// CATEGORY GRID - SECCIÓN DE CATEGORÍAS
+// ============================================
+
+// Variables
+$dark-charcoal: #343a40;
+$soft-gray: #f8f9fa;
+$white: #ffffff;
+$transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+.categorySection {
+  padding: 5rem 2rem;
+  background: $white;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    padding: 3rem 1rem;
+  }
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  h2 {
+    font-size: 2.5rem;
+    color: $dark-charcoal;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+
+    @media (max-width: 640px) {
+      font-size: 1.8rem;
+    }
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: rgba($dark-charcoal, 0.7);
+    max-width: 500px;
+    margin: 0 auto;
+
+    @media (max-width: 640px) {
+      font-size: 1rem;
+    }
+  }
+}
+
+// ============================================
+// GRID LAYOUT
+// ============================================
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ============================================
+// CARD STYLES
+// ============================================
+
+.card {
+  background: var(--card-bg, #343434);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: $transition;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+    .image {
+      transform: scale(1.08);
+    }
+
+    .cardButton {
+      background: var(--card-text, $white);
+      color: var(--card-bg, #343434);
+
+      .buttonIcon {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+
+// Tamaños de columnas
+.cardLarge {
+  grid-column: span 7;
+
+  @media (max-width: 1024px) {
+    grid-column: span 1;
+  }
+}
+
+.cardSmall {
+  grid-column: span 5;
+
+  @media (max-width: 1024px) {
+    grid-column: span 1;
+  }
+}
+
+// ============================================
+// CARD IMAGE
+// ============================================
+
+.cardImageWrapper {
+  display: block;
+  text-decoration: none;
+}
+
+.cardImage {
+  position: relative;
+  width: 100%;
+  padding-top: 118.65%; // Ratio de aspecto similar al de Shopify
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    padding-top: 100%;
+  }
+}
+
+.image {
+  border-radius: 12px 12px 0 0;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// ============================================
+// CARD CONTENT
+// ============================================
+
+.cardContent {
+  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  color: var(--card-text, $white);
+
+  @media (max-width: 768px) {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+}
+
+.caption {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+
+  @media (max-width: 640px) {
+    font-size: 0.9rem;
+  }
+}
+
+.cardTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: inherit;
+
+  @media (max-width: 768px) {
+    font-size: 1.4rem;
+  }
+
+  @media (max-width: 640px) {
+    font-size: 1.25rem;
+  }
+}
+
+// ============================================
+// CARD BUTTON
+// ============================================
+
+.cardButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--card-text, $white);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--card-text, $white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: $transition;
+
+  @media (max-width: 640px) {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.8rem;
+  }
+}
+
+.buttonIcon {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+
+  svg {
+    width: 21px;
+    height: 9px;
+  }
+}
+
+.buttonText {
+  white-space: nowrap;
+}
+
+// ============================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================
+
+@media (max-width: 1024px) {
+  .grid {
+    // En tablet, alternar tamaños
+    .card:nth-child(odd) {
+      grid-column: span 1;
+    }
+
+    .card:nth-child(even) {
+      grid-column: span 1;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .categorySection {
+    padding: 2.5rem 1rem;
+  }
+
+  .grid {
+    gap: 1rem;
+  }
+
+  .cardImage {
+    padding-top: 80%;
+  }
+}

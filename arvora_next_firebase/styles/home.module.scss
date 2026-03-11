@@ -1,0 +1,975 @@
+// ============================================
+// VARIABLES - PALETA MODERNA Y COHERENTE PARA ARVORA
+// ============================================
+
+// Color Primario (Verde Marino Elegante)
+$primary-green: #2E8B57;        // Verde marino sofisticado
+$primary-green-dark: #1e5b3a;   // Verde marino oscuro
+$primary-green-light: #4FB477;  // Verde marino claro
+
+// Color Secundario (Terracota Cálido)
+$secondary-terracotta: #CD853F; // Terracota medio
+$secondary-terracotta-dark: #A0522D; // Terracota oscuro
+$secondary-terracotta-light: #D2B48C; // Terracota claro
+
+// Color de Acento (Oro Elegante)
+$accent-gold: #DAA520;          // Oro antiguo elegante
+$accent-gold-dark: #B8860B;     // Oro oscuro
+$accent-gold-light: #F4E87C;    // Oro claro
+
+// Colores Complementarios (Azul y Violeta)
+$complement-blue: #4682B4;      // Azul acero
+$complement-purple: #6B5B95;    // Púrpura grisáceo
+
+// Colores Neutrales (Modernos y Limpios)
+$pure-white: #FFFFFF;           // Blanco puro
+$warm-white: $pure-white;       // Alias para compatibilidad
+$white: $pure-white;            // Alias para compatibilidad
+$soft-gray: #F8F9FA;            // Gris muy suave
+$beige: $soft-gray;             // Alias para compatibilidad
+$cream: $soft-gray;             // Alias para compatibilidad
+$medium-gray: #E9ECEF;          // Gris medio
+$dark-charcoal: #343A40;        // Carbón oscuro para texto
+$dark-text: $dark-charcoal;     // Alias para compatibilidad
+
+// Colores de compatibilidad (mapeo a nuevos colores)
+$primary-brown: $primary-green;         // Alias para compatibilidad
+$primary-brown-dark: $primary-green-dark; // Alias para compatibilidad
+
+// Sombras
+$shadow-light: 0 2px 8px rgba(0, 0, 0, 0.05);
+$shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.07);
+$shadow-hover: 0 12px 32px rgba(46, 139, 87, 0.15);
+$shadow-dark: 0 20px 40px rgba(0, 0, 0, 0.06);
+
+// Transiciones
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// RESET Y ESTILOS GLOBALES
+// ============================================
+
+.main {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+// ============================================
+// HERO SECTION - CON IMAGEN DE FONDO FULL
+// ============================================
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 8rem 2rem 5rem;
+  margin-top: -120px; // Para que cubra el navbar
+  padding-top: calc(120px + 5rem); // Compensar el margen negativo
+  overflow: hidden;
+
+  // Overlay oscuro para mejor legibilidad del texto
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+    z-index: 1;
+  }
+
+  @media (max-width: 1024px) {
+    min-height: 80vh;
+    padding: 6rem 2rem 4rem;
+    margin-top: -100px;
+    padding-top: calc(100px + 4rem);
+  }
+
+  @media (max-width: 640px) {
+    min-height: 70vh;
+    padding: 5rem 1rem 3rem;
+  }
+}
+
+.heroBgImage {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  max-width: 800px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  span {
+    background: linear-gradient(135deg, $accent-gold, $accent-gold-dark);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  @media (max-width: 1024px) {
+    font-size: 2.5rem;
+  }
+
+  @media (max-width: 640px) {
+    font-size: 1.8rem;
+  }
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  max-width: 600px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+  @media (max-width: 640px) {
+    font-size: 1rem;
+  }
+}
+
+.heroButtons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+.btnPrimary {
+  background: #FFFFFF;
+  color: #1E1E1E;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+    transition: left 0.5s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba($accent-gold, 0.3);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    padding: 0.9rem 1.8rem;
+    font-size: 0.95rem;
+  }
+}
+
+.btnSecondary {
+  background: transparent;
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #FFFFFF;
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 640px) {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+  }
+}
+
+// ============================================
+// SECCIÓN HEADER
+// ============================================
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 3.5rem;
+
+  h2 {
+    font-size: 2.5rem;
+    color: $dark-text;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+
+    @media (max-width: 640px) {
+      font-size: 1.8rem;
+    }
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: $dark-text;
+    max-width: 500px;
+    margin: 0 auto;
+
+    @media (max-width: 640px) {
+      font-size: 1rem;
+    }
+  }
+}
+
+// ============================================
+// CATEGORÍAS
+// ============================================
+
+.categories {
+  padding: 5rem 2rem;
+  background: $cream;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 640px) {
+    padding: 3rem 1rem;
+  }
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.categoryCard {
+  background: $white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: $transition;
+  box-shadow: $shadow-light;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-hover;
+    border-color: $accent-gold;
+
+    .categoryIcon {
+      transform: scale(1.2) rotate(-5deg);
+    }
+  }
+}
+
+.categoryIcon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  transition: $transition;
+}
+
+.categoryCard {
+  h3 {
+    font-size: 1.25rem;
+    color: $dark-text;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: $dark-text;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.categoryLink {
+  display: inline-block;
+  color: $accent-gold;
+  text-decoration: none;
+  font-weight: 600;
+  transition: $transition;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $accent-gold;
+    transition: width 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateX(4px);
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+// ============================================
+// PRODUCTOS DESTACADOS
+// ============================================
+
+.featured {
+  padding: 5rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 640px) {
+    padding: 3rem 1rem;
+  }
+}
+
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.productCard {
+  background: $white;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: $transition;
+  box-shadow: $shadow-light;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-12px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+.productImage {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: $beige;
+}
+
+.productImg {
+  object-fit: cover;
+  transition: $transition;
+
+  .productCard:hover & {
+    transform: scale(1.1);
+  }
+}
+
+.productBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, $accent-gold, $accent-gold-dark);
+  color: $warm-white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.productInfo {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.productRating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.ratingNumber {
+  color: $accent-gold;
+  font-weight: 600;
+}
+
+.productCard {
+  h3 {
+    color: $dark-text;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+}
+
+.productPrice {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $accent-gold;
+}
+
+.btnAddCart {
+  background: linear-gradient(135deg, $primary-brown, $primary-brown-dark);
+  color: $white;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  margin-top: auto;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba($primary-brown, 0.3);
+  }
+}
+
+// ============================================
+// CARACTERÍSTICAS
+// ============================================
+
+.features {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, $primary-brown-dark 0%, $primary-brown 100%);
+  max-width: 1400px;
+  margin: 0 auto;
+  color: $white;
+
+  @media (max-width: 640px) {
+    padding: 3rem 1rem;
+  }
+
+  .sectionHeader {
+    h2,
+    p {
+      color: $white;
+    }
+
+    p {
+      color: rgba($white, 0.9);
+    }
+  }
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featureCard {
+  background: rgba($white, 0.1);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: $transition;
+  border: 2px solid rgba($accent-gold, 0.2);
+  backdrop-filter: blur(10px);
+
+  &:hover {
+    background: rgba($warm-white, 0.15);
+    border-color: $accent-gold;
+    transform: translateY(-8px);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin: 1rem 0 0.75rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: rgba($white, 0.9);
+    font-size: 0.95rem;
+  }
+}
+
+.featureIcon {
+  font-size: 3rem;
+  display: inline-block;
+  transition: $transition;
+
+  .featureCard:hover & {
+    transform: scale(1.2) rotate(-5deg);
+  }
+}
+
+// ============================================
+// TESTIMONIOS
+// ============================================
+
+.testimonials {
+  padding: 5rem 2rem;
+  background: $cream;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 640px) {
+    padding: 3rem 1rem;
+  }
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.testimonialCard {
+  background: $white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: $shadow-light;
+  transition: $transition;
+  border-left: 4px solid $accent-gold;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-medium;
+  }
+}
+
+.testimonialRating {
+  font-size: 1.2rem;
+  color: $accent-gold;
+  margin-bottom: 1rem;
+}
+
+.testimonialMessage {
+  color: $dark-text;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimonialAuthor {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  h4 {
+    color: $dark-text;
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  p {
+    color: $dark-text;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+}
+
+// ============================================
+// NEWSLETTER
+// ============================================
+
+.newsletter {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, $accent-gold 0%, $accent-gold-dark 100%);
+  max-width: 1400px;
+  margin: 0 auto;
+  border-radius: 12px;
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+
+  @media (max-width: 640px) {
+    padding: 2.5rem 1rem;
+    margin: 3rem 1rem;
+  }
+}
+
+.newsletterContent {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  color: $white;
+
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+
+    @media (max-width: 640px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  p {
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+  }
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
+
+  input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: $transition;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($white, 0.3);
+    }
+
+    @media (max-width: 640px) {
+      min-width: 100%;
+    }
+  }
+}
+
+.btnSubscribe {
+  background: $warm-white;
+  color: $accent-gold;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  white-space: nowrap;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  @media (max-width: 640px) {
+    padding: 0.9rem 1.5rem;
+  }
+}
+
+// ============================================
+// FOOTER
+// ============================================
+
+.footer {
+  background: $primary-brown-dark;
+  color: $white;
+  padding: 4rem 2rem 2rem;
+  margin-top: 5rem;
+
+  @media (max-width: 640px) {
+    padding: 2.5rem 1rem 1.5rem;
+  }
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba($white, 0.1);
+
+  @media (max-width: 640px) {
+    gap: 2rem;
+  }
+}
+
+.footerSection {
+  h4,
+  h5 {
+    color: $white;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    color: rgba($white, 0.7);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+
+.socialLinks {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($accent-gold, 0.15);
+    border-radius: 50%;
+    color: $accent-gold;
+    text-decoration: none;
+    transition: $transition;
+    border: 2px solid transparent;
+
+    &:hover {
+      background: rgba($accent-gold, 0.25);
+      border-color: $accent-gold;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+.footerSection {
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 0.75rem;
+
+      a {
+        color: rgba($white, 0.7);
+        text-decoration: none;
+        transition: $transition;
+        font-size: 0.95rem;
+
+        &:hover {
+          color: $accent-gold;
+          transform: translateX(4px);
+          display: inline-block;
+        }
+      }
+    }
+  }
+}
+
+.footerBottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 0 0;
+  text-align: center;
+  color: rgba($white, 0.6);
+  font-size: 0.9rem;
+
+  @media (max-width: 640px) {
+    padding: 1rem 0 0;
+  }
+}
+
+// ============================================
+// ANIMACIONES
+// ============================================
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// ACCESIBILIDAD
+// ============================================
+
+button,
+a {
+  &:focus-visible {
+    outline: 2px solid $accent-gold;
+    outline-offset: 2px;
+  }
+}
+
+// ============================================
+// MODO OSCURO (Opcional)
+// ============================================
+
+@media (prefers-color-scheme: dark) {
+  .hero,
+  .categories,
+  .featured,
+  .testimonials {
+    background: $primary-brown-dark;
+
+    .sectionHeader h2 {
+      color: $white;
+    }
+
+    .sectionHeader p {
+      color: rgba($white, 0.7);
+    }
+  }
+
+  .categoryCard,
+  .productCard,
+  .testimonialCard {
+    background: #374151;
+    color: $white;
+
+    h3,
+    h4 {
+      color: $white;
+    }
+
+    p {
+      color: rgba($white, 0.7);
+    }
+  }
+
+  .testimonials {
+    background: #1f2937;
+  }
+}
+
+// ============================================
+// SCROLL BEHAVIOR
+// ============================================
+
+// Scroll behavior definido en el archivo global CSS

@@ -1,0 +1,801 @@
+// ============================================
+// VARIABLES - PALETA MODERNA PARA MUEBLES
+// ============================================
+
+// Colores Principales
+$primary-dark: #2A3F47;         // Gris-azul oscuro principal
+$primary-accent: #A67C52;       // Marrón cálido/ocre
+$primary-light: #F5EFE0;        // Crema/beige elegante
+$primary-text: #FFFFFF;         // Blanco puro para textos
+$secondary-text: #E8E8E8;       // Gris claro para textos secundarios
+$dark-bg: #1F2937;              // Negro-gris para fondos
+
+$accent-warm: #C9A876;          // Marrón más claro
+$accent-light: #E8D9CC;         // Crema más claro
+
+// Colores Complementarios
+$success: #4CAF50;
+$warning: #FFC107;
+$error: #F44336;
+
+// Sombras
+$shadow-light: 0 2px 8px rgba(0, 0, 0, 0.08);
+$shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
+$shadow-hover: 0 8px 24px rgba(166, 124, 82, 0.15);
+
+// Transiciones
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// NAVBAR PRINCIPAL - TRANSPARENTE / BLANCO
+// ============================================
+
+.navbar {
+  background: transparent;
+  box-shadow: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  border-bottom: 1px solid transparent;
+
+  // Estado transparente (sobre la imagen)
+  &:not(.scrolled) {
+    .logoText {
+      color: #FFFFFF;
+    }
+
+    .searchBtn,
+    .accountBtn,
+    .cartBtn {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+    }
+
+    .cartCount {
+      border-color: transparent;
+    }
+
+    .navLink {
+      color: rgba(255, 255, 255, 0.9);
+
+      &:hover {
+        color: #FFFFFF;
+      }
+
+      &::after {
+        background: #FFFFFF;
+      }
+    }
+
+    .hamburger span {
+      background: #FFFFFF;
+    }
+
+    .socialLink {
+      border-color: rgba(255, 255, 255, 0.3);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+    }
+  }
+
+  // Estado con scroll (fondo blanco)
+  &.scrolled {
+    background: #FFFFFF;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    .logoText {
+      color: #1E1E1E;
+    }
+
+    .searchBtn,
+    .accountBtn,
+    .cartBtn {
+      color: #1E1E1E;
+      border-color: rgba(0, 0, 0, 0.15);
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.05);
+        border-color: rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    .cartCount {
+      border-color: #FFFFFF;
+    }
+
+    .navLink {
+      color: rgba(30, 30, 30, 0.8);
+
+      &:hover {
+        color: #1E1E1E;
+      }
+
+      &::after {
+        background: #1E1E1E;
+      }
+    }
+
+    .hamburger span {
+      background: #1E1E1E;
+    }
+
+    .socialLink {
+      border-color: rgba(0, 0, 0, 0.15);
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.05);
+        border-color: rgba(0, 0, 0, 0.25);
+      }
+
+      img {
+        filter: invert(0);
+      }
+    }
+
+    .headerTop {
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .headerBottom {
+      background: rgba(0, 0, 0, 0.02);
+    }
+  }
+}
+
+// ============================================
+// PRIMERA FILA - HEADER TOP
+// ============================================
+
+.headerTop {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 0;
+  transition: all 0.4s ease;
+}
+
+.headerTopContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  @media (max-width: 1024px) {
+    padding: 0 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    padding: 0 1.25rem;
+  }
+}
+
+.topRightSection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    gap: 0.75rem;
+  }
+}
+
+// ============================================
+// SEGUNDA FILA - HEADER BOTTOM (NAVEGACIÓN)
+// ============================================
+
+.headerBottom {
+  padding: 0.75rem 0;
+  background: transparent;
+  transition: all 0.4s ease;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.headerBottomContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: center;
+
+  @media (max-width: 1024px) {
+    padding: 0 1.5rem;
+  }
+}
+
+// ============================================
+// LOGO
+// ============================================
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: $transition;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-2px);
+
+    .logoText {
+      opacity: 0.9;
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding: 0;
+  }
+}
+
+.logoText {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+  transition: all 0.4s ease;
+
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.3rem;
+  }
+}
+
+// ============================================
+// BOTONES DE ICONOS (Búsqueda, Cuenta, Carrito)
+// ============================================
+
+.searchBtn,
+.accountBtn,
+.cartBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  color: #FFFFFF;
+  position: relative;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    transition: all 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+
+    svg {
+      transform: scale(1.1);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    width: 36px;
+    height: 36px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.cartBtn {
+  position: relative;
+}
+
+.cartCount {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: $primary-accent;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid transparent;
+  transition: all 0.4s ease;
+}
+
+// ============================================
+// NAVEGACIÓN PRINCIPAL - SEGUNDA FILA
+// ============================================
+
+.navLinks {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #1E1E1E;
+    z-index: 9999;
+    padding: 5rem 2rem 2rem;
+    gap: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+
+    &.active {
+      transform: translateX(0);
+    }
+
+    li {
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+  position: relative;
+  white-space: nowrap;
+
+  span {
+    position: relative;
+    z-index: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #FFFFFF;
+    transform: translateX(-50%);
+    transition: width 0.3s ease, background 0.4s ease;
+  }
+
+  &:hover {
+    color: #FFFFFF;
+
+    &::after {
+      width: 80%;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    font-size: 1rem;
+    justify-content: flex-start;
+    color: #FFFFFF;
+
+    &::after {
+      display: none;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      padding-left: 2rem;
+    }
+  }
+}
+
+// ============================================
+// REDES SOCIALES
+// ============================================
+
+.socialIcons {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+
+  &:hover {
+    transform: translateY(-2px);
+
+    img {
+      transform: scale(1.1);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  img {
+    transition: all 0.4s ease;
+    filter: invert(1);
+  }
+}
+
+.socialIcon {
+  width: 18px;
+  height: 18px;
+  filter: brightness(1);
+  transition: all 0.4s ease;
+  z-index: 1;
+
+  @media (max-width: 480px) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// ============================================
+// HAMBURGER MENU (MÓVIL)
+// ============================================
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  padding: 0;
+  border-radius: 8px;
+  transition: all 0.4s ease;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10000;
+
+  span {
+    width: 20px;
+    height: 2px;
+    background: #FFFFFF;
+    border-radius: 2px;
+    transition: all 0.4s ease;
+    transform-origin: center;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.15);
+
+    span {
+      &:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+// ============================================
+// MOBILE OVERLAY
+// ============================================
+
+.mobileOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  .navbar:has(.navLinks.active) & {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+// ============================================
+// ANIMACIONES
+// ============================================
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// ============================================
+// MODAL DE BÚSQUEDA
+// ============================================
+
+.searchModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.searchModalContent {
+  background: #1E1E1E;
+  border-radius: 16px;
+  padding: 0;
+  max-width: 600px;
+  width: 95%;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.4s ease;
+  overflow: hidden;
+}
+
+.searchHeader {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.searchTitle {
+  color: $primary-text;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.closeModalBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: $primary-text;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: $transition;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+}
+
+.searchModalForm {
+  padding: 2rem;
+}
+
+.searchInputGroup {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.searchModalInput {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: $primary-text;
+  font-size: 1.1rem;
+  outline: none;
+  transition: $transition;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  &:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.searchModalBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.15);
+  color: $primary-text;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.searchSuggestions {
+  padding: 0 2rem 2rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 1rem;
+}
+
+.suggestionTitle {
+  color: $secondary-text;
+  font-size: 0.9rem;
+  margin: 1rem 0 0.75rem 0;
+  font-weight: 500;
+}
+
+.suggestionTags {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: $primary-text;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: $transition;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// FOCUSABLE ELEMENTS (Accesibilidad)
+// ============================================
+
+.logoText,
+.navLink,
+.socialLink,
+.searchBtn,
+.accountBtn,
+.cartBtn,
+.hamburger {
+  &:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}

@@ -1,0 +1,405 @@
+// ============================================
+// SUBSCRIPTION BANNER STYLES
+// ============================================
+
+// Variables
+$primary-green: #2d5a27;
+$dark-green: #1a3d15;
+$accent-gold: #c9a227;
+$dark-charcoal: #1e1e1e;
+$white: #ffffff;
+$soft-gray: #f5f5f5;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// SECTION CONTAINER
+// ============================================
+
+.subscriptionSection {
+  position: relative;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(135deg, $dark-charcoal 0%, #2a2a2a 50%, $dark-charcoal 100%);
+  overflow: hidden;
+  margin: 4rem 0;
+
+  // Subtle pattern overlay
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba($white, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    padding: 3rem 1rem;
+    margin: 2rem 0;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+// ============================================
+// DECORATIVE ELEMENTS
+// ============================================
+
+.decorLeft,
+.decorRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  @media (max-width: 1100px) {
+    display: none;
+  }
+}
+
+.decorLeft {
+  left: -2rem;
+  flex-direction: row-reverse;
+}
+
+.decorRight {
+  right: -2rem;
+}
+
+.decorCircle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $accent-gold;
+  animation: pulse 2s infinite;
+}
+
+.decorLine {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, $accent-gold, transparent);
+}
+
+.decorLeft .decorLine {
+  background: linear-gradient(90deg, transparent, $accent-gold);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+// ============================================
+// CONTENT
+// ============================================
+
+.content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+// ============================================
+// EXCLUSIVE BADGE
+// ============================================
+
+.exclusiveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  background: rgba($accent-gold, 0.15);
+  border: 1px solid rgba($accent-gold, 0.3);
+  border-radius: 50px;
+  color: $accent-gold;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badgeIcon {
+  font-size: 1rem;
+  animation: sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+// ============================================
+// TITLE
+// ============================================
+
+.title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: $white;
+  line-height: 1.2;
+  max-width: 600px;
+  margin: 0;
+}
+
+// ============================================
+// DISCOUNT HIGHLIGHT
+// ============================================
+
+.discountHighlight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, $primary-green, $dark-green);
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba($primary-green, 0.3);
+}
+
+.discountText {
+  color: rgba($white, 0.9);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.discountValue {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: $white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+  @media (max-width: 480px) {
+    font-size: 2rem;
+  }
+}
+
+// ============================================
+// SUBTITLE
+// ============================================
+
+.subtitle {
+  font-size: 1.05rem;
+  color: rgba($white, 0.7);
+  line-height: 1.6;
+  max-width: 550px;
+  margin: 0;
+
+  @media (max-width: 480px) {
+    font-size: 0.95rem;
+  }
+}
+
+// ============================================
+// BENEFITS
+// ============================================
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+
+  @media (max-width: 640px) {
+    gap: 0.75rem;
+  }
+}
+
+.benefitItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: rgba($white, 0.05);
+  border: 1px solid rgba($white, 0.1);
+  border-radius: 8px;
+  color: rgba($white, 0.9);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: $transition;
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+
+  &:hover {
+    background: rgba($white, 0.1);
+    border-color: rgba($accent-gold, 0.3);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.benefitIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: $accent-gold;
+  }
+
+  @media (max-width: 640px) {
+    width: 24px;
+    height: 24px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+// ============================================
+// CTA BUTTON
+// ============================================
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, $accent-gold, #d4ab2a);
+  border: none;
+  border-radius: 50px;
+  color: $dark-charcoal;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: $transition;
+  box-shadow: 0 4px 15px rgba($accent-gold, 0.4);
+  margin-top: 0.5rem;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba($accent-gold, 0.5);
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 480px) {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+  }
+}
+
+.ctaText {
+  position: relative;
+}
+
+.ctaArrow {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.ctaArrowHover {
+  transform: translateX(4px);
+}
+
+// ============================================
+// TRUST INDICATOR
+// ============================================
+
+.trustIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.avatarGroup {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a4a4a, #3a3a3a);
+  border: 2px solid $dark-charcoal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  margin-left: -8px;
+
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+.avatarMore {
+  width: auto;
+  height: 32px;
+  border-radius: 50px;
+  background: $primary-green;
+  border: 2px solid $dark-charcoal;
+  padding: 0 10px;
+  margin-left: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $white;
+}
+
+.trustText {
+  font-size: 0.9rem;
+  color: rgba($white, 0.6);
+
+  @media (max-width: 480px) {
+    font-size: 0.85rem;
+    text-align: center;
+  }
+}
